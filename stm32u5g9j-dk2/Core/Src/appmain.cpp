@@ -7,6 +7,20 @@
 #define BSP_LCD_Relaod BSP_LCD_Reload
 // - the STM32U5 has no data cache in front of its internal RAM
 static inline void SCB_CleanDCache_by_Addr(uint32_t *, int32_t) {}
+// - BSP_TS_GetState() reports no touch until the touch controller has a new
+//   sample, which would look like lifting the finger. Keep the last sample instead.
+static int32_t get_touch_state(uint32_t instance, TS_State_t *state) {
+  static TS_State_t last{};
+  auto *touch = static_cast<GT911_Object_t *>(Ts_CompObj[instance]);
+  uint8_t status = 0;
+  if (gt911_read_reg(&touch->Ctx, GT911_TD_STAT_REG, &status, 1) == GT911_OK &&
+      (status & GT911_TD_STATUS_BIT_BUFFER_STAT)) {
+    BSP_TS_GetState(instance, &last);
+  }
+  *state = last;
+  return BSP_ERROR_NONE;
+}
+#define BSP_TS_GetState get_touch_state
 #include <slint-stm32.h>
 
 #include "app-window.h"
