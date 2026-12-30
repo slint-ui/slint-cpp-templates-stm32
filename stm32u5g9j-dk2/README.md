@@ -18,7 +18,6 @@ In order to use this template and build a C++ application, you need to install a
   * **[Slint extension](https://marketplace.visualstudio.com/items?itemName=Slint.slint)**
   * **[STM32 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=stmicroelectronics.stm32-vscode-extension)**
   * **[CMake Tools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)**
-
   * Slint 1.20 or newer.
     The first build downloads it.
 
